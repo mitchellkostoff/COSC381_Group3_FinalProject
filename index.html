@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SCMS · SCMS
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body class="signed-out">
+<div class="auth" id="authScreen">
+ <section class="auth-intro">
+  <div class="auth-brand"><div class="auth-mark">S</div>SCMS</div>
+  <div>
+   <h1>Classes, assignments and grades in one place.</h1>
+   <p>Sign in to see what your professors have posted, or to manage your courses and review student work.</p>
+  </div>
+ </section>
+ <section class="auth-panel">
+  <div class="auth-card">
+   <div class="auth-tabs" role="tablist">
+    <button type="button" role="tab" class="active" aria-selected="true" data-auth-tab="signin">Sign in</button>
+    <button type="button" role="tab" aria-selected="false" data-auth-tab="signup">Create account</button>
+   </div>
+   <form id="signInForm">
+    <div class="field"><label for="si_user">Username</label><input id="si_user" name="username" autocomplete="username" required></div>
+    <div class="field"><label for="si_pass">Password</label><input id="si_pass" name="password" type="password" autocomplete="current-password" required></div>
+    <label class="check"><input type="checkbox" name="remember"> Keep me signed in on this device</label>
+    <p class="form-error" id="signInError" role="alert"></p>
+    <button class="primary-button wide" type="submit">Sign in</button>
+   </form>
+   <form class="hidden" id="signUpForm">
+    <div class="field"><label for="su_name">Full name</label><input id="su_name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="su_user">Username</label><input id="su_user" name="username" autocomplete="username" required></div>
+    <div class="field"><label for="su_pass">Password</label><input id="su_pass" name="password" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></div>
+    <div class="field"><label for="su_conf">Confirm password</label><input id="su_conf" name="confirm" type="password" autocomplete="new-password" required></div>
+    <p class="form-error" id="signUpError" role="alert"></p>
+    <button class="primary-button wide" type="submit">Create student account</button>
+    <p class="auth-note">New accounts are student accounts. An admin adds professors and other admins.</p>
+   </form>
+   <div class="demo-box">
+    <p>Demo accounts. Select one to fill in its sign-in details.</p>
+    <div class="demo-row">
+     <button type="button" data-demo="student">Student</button>
+     <button type="button" data-demo="professor">Professor</button>
+     <button type="button" data-demo="admin">Admin</button>
+    </div>
+   </div>
+  </div>
+ </section>
+</div>
+
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     S
+    </div>
+    <div>
+     <strong>
+      SCMS
+     </strong>
+     <small>
+      SCMS
+     </small>
+    </div>
+   </div>
+   <div class="workspace-label">
+    WORKSPACE
+   </div>
+   <nav class="side-nav">
+    <button class="nav-item active" data-view="dashboard">
+     <span>
+      ◫
+     </span>
+     Dashboard
+    </button>
+    <button class="nav-item" data-view="classes">
+     <span>
+      ▦
+     </span>
+     My classes
+    </button>
+    <button class="nav-item" data-view="assignments">
+     <span>
+      ▤
+     </span>
+     Assignments
+    </button>
+    <button class="nav-item" data-view="announcements">
+     <span>
+      ◉
+     </span>
+     Announcements
+    </button>
+    <button class="nav-item" data-view="grades">
+     <span>
+      ▥
+     </span>
+     Grades
+    </button>
+<button class="nav-item student-only" data-view="todo"><span>☑</span>Smart to-do</button>
+<button class="nav-item" data-view="peer"><span>⇄</span>Peer review</button>
+<button class="nav-item professor-only" data-view="professor"><span>◎</span>Professor workspace</button>
+<button class="nav-item admin-only" data-view="enroll"><span>⇆</span>Enrollment</button>
+<button class="nav-item admin-only" data-view="users"><span>☰</span>Users</button>
+</nav>
+   <div class="sidebar-bottom">
+    <div class="help-card">
+     <div class="help-icon">
+      ✦
+     </div>
+     <strong>
+      Learning, made simple.
+     </strong>
+     <p>
+      Keep your coursework, submissions, and feedback in one place.
+     </p>
+    </div>
+    <div class="profile">
+     <div class="avatar" id="profileAvatar">U</div>
+     <div class="profile-info">
+      <strong id="profileName">User</strong>
+      <small id="roleLabel">
+       Student view
+      </small>
+     </div>
+     
+    </div>
+   </div>
+  </aside>
+  <main class="main">
+   <header class="topbar">
+    <div class="mobile-brand">
+     SCMS
+    </div>
+    <div class="crumb">
+     Campus
+     <span>
+      /
+     </span>
+     <b id="crumbCurrent">
+      Dashboard
+     </b>
+    </div>
+    <div class="top-actions">
+<div class="mode-switch hidden" id="modeSwitch" role="group" aria-label="Switch view"></div>
+     <span class="term-pill">
+      ● Fall semester
+     </span>
+     <button class="icon-button" id="quickAdd" title="Create new">
+      ＋
+     </button>
+     <button class="text-button" id="signOut" type="button">Sign out</button><div class="avatar small-avatar" id="topAvatar">U</div>
+    </div>
+   </header>
+   <div class="content">
+<div class="preview-banner hidden" id="previewBanner">You’re previewing what students see. Submissions are turned off.</div>
+    <section class="welcome-row">
+     <div>
+      <div class="eyebrow" id="welcomeEyebrow">
+       YOUR LEARNING SPACE
+      </div>
+      <h1 id="pageTitle">
+       Good evening, User
+       <span>
+        ✦
+       </span>
+      </h1>
+      <p id="pageSubtitle">
+       Here’s what’s happening with your classes today.
+      </p>
+     </div>
+     <div class="date-chip" id="todayDate">
+     </div>
+    </section>
+    <section class="view" id="dashboardView">
+     <div class="hero">
+      <div class="hero-copy">
+       <span class="hero-tag">
+        FALL SEMESTER · 2026
+       </span>
+       <h2>
+        Your next big idea
+        <br/>
+        starts
+        <em>
+         in class.
+        </em>
+       </h2>
+       <p>
+        Stay on top of assignments, connect with your professors, and make progress one class at a time.
+       </p>
+       <button class="light-button" data-go="classes">
+        Explore my classes
+        <span>
+         →
+        </span>
+       </button>
+      </div>
+      <div class="hero-art">
+       <div class="art-circle circle-one">
+       </div>
+       <div class="art-circle circle-two">
+       </div>
+       <div class="art-book">
+        ✎
+       </div>
+       <div class="art-note note-one">
+        IDEAS
+        <br/>
+        <b>
+         → ACTION
+        </b>
+       </div>
+       <div class="art-note note-two">
+        WEEK 08
+        <br/>
+        <b>
+         Keep going!
+        </b>
+       </div>
+      </div>
+     </div>
+     <div class="stats-grid">
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Enrolled classes
+        </span>
+        <span class="stat-icon lavender">
+         ▦
+        </span>
+       </div>
+       <strong id="statClasses">
+        3
+       </strong>
+       <small>
+        Across your semester
+       </small>
+      </article>
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         To-do assignments
+        </span>
+        <span class="stat-icon peach">
+         ▤
+        </span>
+       </div>
+       <strong id="statTodo">
+        3
+       </strong>
+       <small>
+        Ready for your attention
+       </small>
+      </article>
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Submitted
+        </span>
+        <span class="stat-icon mint">
+         ✓
+        </span>
+       </div>
+       <strong id="statSubmitted">
+        2
+       </strong>
+       <small>
+        Work you’ve turned in
+       </small>
+      </article>
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Overall average
+        </span>
+        <span class="stat-icon blue">
+         ↗
+        </span>
+       </div>
+       <strong id="statAverage">
+        91.5%
+       </strong>
+       <small>
+        Across graded classes
+       </small>
+      </article>
+     </div>
+     <div id="focusBlock"><div class="section-heading"><div><h2>Smart to-do</h2><p>What to work on first, based on due date, assignment type and points.</p></div><button class="text-button" data-go="todo">See full list →</button></div><div id="focusList"></div></div>
+<div class="section-heading">
+      <div>
+       <h2>
+        Coming up
+       </h2>
+       <p>
+        Your assignments, all in one view.
+       </p>
+      </div>
+      <button class="text-button" data-go="assignments">
+       View all →
+      </button>
+     </div>
+     <div class="assignment-list" id="upcomingList">
+     </div>
+     <div class="section-heading">
+      <div>
+       <h2>
+        My classes
+       </h2>
+       <p>
+        Jump back into your coursework.
+       </p>
+      </div>
+      <button class="text-button" data-go="classes">
+       All classes →
+      </button>
+     </div>
+     <div class="class-grid" id="dashboardClasses">
+     </div>
+    </section>
+    <section class="view hidden" id="classesView">
+     <div class="section-heading">
+      <div>
+       <h2>
+        My classes
+       </h2>
+       <p>
+        Explore course spaces, assignments, announcements, and grades.
+       </p>
+      </div>
+      <button class="primary-button admin-only" id="addClassBtn">
+       ＋ Create class
+      </button>
+     </div>
+     <div class="class-grid" id="classGrid">
+     </div>
+     <div class="class-detail hidden" id="classDetail">
+     </div>
+    </section>
+    <section class="view hidden" id="assignmentsView">
+     <div class="section-heading">
+      <div>
+       <h2>
+        Assignments
+       </h2>
+       <p>
+        Track due dates, submit your work, and review feedback.
+       </p>
+      </div>
+      <button class="primary-button professor-only" id="newAssignmentBtn">
+       ＋ New assignment
+      </button>
+     </div>
+     <div class="filter-row">
+      <select id="assignmentClassFilter">
+       <option value="all">
+        All classes
+       </option>
+      </select>
+      <select id="assignmentStatusFilter">
+       <option value="all">
+        All statuses
+       </option>
+       <option value="todo">
+        To do
+       </option>
+       <option value="submitted">
+        Submitted
+       </option>
+       <option value="graded">
+        Graded
+       </option>
+      </select>
+     </div>
+     <div class="assignment-list" id="allAssignments">
+     </div>
+    </section>
+    <section class="view hidden" id="announcementsView">
+     <div class="section-heading">
+      <div>
+       <h2>
+        Announcements
+       </h2>
+       <p>
+        Important updates from your course teams.
+       </p>
+      </div>
+      <button class="primary-button professor-only" id="newAnnouncementBtn">
+       ＋ Post announcement
+      </button>
+     </div>
+     <div class="announcement-list" id="announcementList">
+     </div>
+    </section>
+    <section class="view hidden" id="gradesView">
+     <div class="section-heading">
+      <div>
+       <h2>
+        Grades
+       </h2>
+       <p>
+        Your progress and instructor feedback by class.
+       </p>
+      </div>
+     </div>
+     <div class="grade-summary" id="gradeSummary">
+     </div>
+     <div class="panel">
+      <div class="panel-heading">
+       <div>
+        <h3>
+         Gradebook
+        </h3>
+        <p>
+         Scores that have been released by your professor.
+        </p>
+       </div>
+      </div>
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Assignment
+          </th>
+          <th>
+           Class
+          </th>
+          <th>
+           Score
+          </th>
+          <th>
+           Feedback
+          </th>
+         </tr>
+        </thead>
+        <tbody id="gradeRows">
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="view hidden" id="todoView"><div class="section-heading"><div><h2>Smart to-do</h2><p>Your unfinished work, ordered by what needs attention first.</p></div></div><div id="todoList"></div></section>
+<section class="view hidden" id="peerView"><div class="section-heading"><div><h2>Peer review</h2><p id="peerSubtitle"></p></div></div>
+<div class="panel" id="peerAssign"><div class="panel-heading"><div><h3>Assign reviewers</h3><p>Each enrolled student who submitted reviews classmates from the same class, picked at random. Assigning again replaces reviews that aren’t finished.</p></div></div>
+<div class="filter-row"><select id="peerAssignment" aria-label="Assignment"></select><select id="peerCount" aria-label="Reviews per student"><option value="1">1 review each</option><option value="2" selected>2 reviews each</option><option value="3">3 reviews each</option></select><button class="primary-button" id="peerAssignBtn" type="button">Assign reviewers</button></div>
+<p class="auth-note" id="peerMsg" role="status"></p></div>
+<div id="peerList"></div></section>
+
+<section class="view hidden" id="enrollView"><div class="section-heading"><div><h2>Enrollment</h2><p>Create classes, assign professors, and enroll students. Everyone only sees the classes they are assigned to.</p></div><button class="primary-button" id="enrollNewClass" type="button">＋ Create class</button></div>
+<div class="panel stack-panel"><div class="panel-heading"><div><h3>Classes</h3><p>Open a class to assign its professors and students.</p></div></div><div class="table-wrap"><table><thead><tr><th>Class</th><th>Professors</th><th>Students</th><th>Actions</th></tr></thead><tbody id="enrollClasses"></tbody></table></div></div>
+<div class="panel stack-panel"><div class="panel-heading"><div><h3>Professors</h3><p>Choose which classes each professor teaches.</p></div></div><div class="table-wrap"><table><thead><tr><th>Professor</th><th>Username</th><th>Teaching</th><th>Actions</th></tr></thead><tbody id="enrollProfs"></tbody></table></div></div>
+<div class="panel stack-panel"><div class="panel-heading"><div><h3>Students</h3><p>Each student's own set of classes.</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Username</th><th>Classes</th><th>Actions</th></tr></thead><tbody id="enrollStudents"></tbody></table></div></div></section>
+<section class="view hidden" id="usersView"><div class="section-heading"><div><h2>Users</h2><p>Add accounts and choose who signs in as a student, professor or admin.</p></div><button class="primary-button" id="newUserBtn" type="button">＋ Add user</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
+<section class="view hidden" id="professorView">
+     <div class="section-heading">
+      <div>
+       <h2>
+        Professor workspace
+       </h2>
+       <p>
+        Create course content and review student submissions.
+       </p>
+      </div>
+     </div>
+     <div class="stats-grid">
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Classes
+        </span>
+        <span class="stat-icon lavender">
+         ▦
+        </span>
+       </div>
+       <strong id="profClassCount">
+        3
+       </strong>
+       <small>
+        Course spaces
+       </small>
+      </article>
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Assignments
+        </span>
+        <span class="stat-icon peach">
+         ▤
+        </span>
+       </div>
+       <strong id="profAssignmentCount">
+        4
+       </strong>
+       <small>
+        Posted to students
+       </small>
+      </article>
+      <article class="stat-card">
+       <div class="stat-top">
+        <span>
+         Needs grading
+        </span>
+        <span class="stat-icon mint">
+         ✓
+        </span>
+       </div>
+       <strong id="profNeedsGrading">
+        1
+       </strong>
+       <small>
+        Submissions to review
+       </small>
+      </article>
+     </div>
+     <div class="panel stack-panel"><div class="panel-heading"><div><h3>My students</h3><p>Students enrolled in the classes you teach.</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Your classes</th></tr></thead><tbody id="profStudents"></tbody></table></div></div>
+     <div class="section-heading">
+      <div>
+       <h2>
+        Recent submissions
+       </h2>
+       <p>
+        Grade student work and leave feedback.
+       </p>
+      </div>
+     </div>
+     <div class="submission-list" id="submissionList">
+     </div>
+    </section>
+   </div>
+   <footer>
+    SCMS
+    <span>
+     ·
+    </span>
+    Campus Learning Management
+    <span class="footer-right">
+     A better way to learn.
+    </span>
+   </footer>
+  </main>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+   <div aria-labelledby="modalTitle" aria-modal="true" class="modal" role="dialog">
+    <div class="modal-head">
+     <div>
+      <div class="eyebrow">
+       SCMS WORKSPACE
+      </div>
+      <h2 id="modalTitle">
+       Create item
+      </h2>
+     </div>
+     <button aria-label="Close" class="close-button" id="closeModal">
+      ×
+     </button>
+    </div>
+    <form id="modalForm">
+     <div id="modalFields">
+     </div>
+     <div class="modal-actions">
+      <button class="secondary-button" id="cancelModal" type="button">
+       Cancel
+      </button>
+      <button class="primary-button" id="modalSubmit" type="submit">
+       Save
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <input class="hidden" id="hiddenFileInput" multiple="" type="file"/>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
+
